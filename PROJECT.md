@@ -3,7 +3,7 @@
 ## Submission details
 
 - Project title: Classifying stars, galaxies and quasars from SDSS photometry
-- Target level (A, B, or D): B
+- Target level (A, B, or D): A
 - Kaggle competition or dataset URL: https://www.kaggle.com/datasets/fedesoriano/stellar-classification-dataset-sdss17
 - Repository URL: https://github.com/abugalievaaruzan-oss/itb-3004-kaggle-final-project
 
@@ -27,7 +27,11 @@ Report held-out performance and the evaluation setup. Link to the supporting cha
 
 ## Reproduction steps
 
-Specify environment setup, data placement, command or notebook order, and random seeds where applicable.
+1. `python3 -m venv .venv && source .venv/bin/activate`
+2. `pip install -r requirements.txt`
+3. Put Kaggle API key in `~/.kaggle/kaggle.json`
+4. `python src/download_data.py`
+5. Run notebooks in `notebooks/` in numeric order. Random seed: 42 everywhere.
 
 ## Sources and assistance
 
