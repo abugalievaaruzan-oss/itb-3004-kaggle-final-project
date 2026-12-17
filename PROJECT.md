@@ -2,10 +2,10 @@
 
 ## Submission details
 
-- Project title:
-- Target level (A, B, or D):
-- Kaggle competition or dataset URL:
-- Repository URL:
+- Project title: Classifying stars, galaxies and quasars from SDSS photometry
+- Target level (A, B, or D): B
+- Kaggle competition or dataset URL: https://www.kaggle.com/datasets/fedesoriano/stellar-classification-dataset-sdss17
+- Repository URL: https://github.com/abugalievaaruzan-oss/itb-3004-kaggle-final-project
 
 Follow the submission steps in [README.md](README.md).
 
