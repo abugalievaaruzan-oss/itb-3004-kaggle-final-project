@@ -1,0 +1,4 @@
+,fold 1,fold 2,fold 3,fold 4,fold 5,mean,std
+Baseline (most frequent),0.2486,0.2485,0.2485,0.2485,0.2486,0.2486,0.0
+Logistic Regression,0.9503,0.9506,0.9503,0.944,0.949,0.9488,0.0028
+Gradient Boosting (HGB),0.971,0.9741,0.9691,0.9693,0.9716,0.971,0.002
