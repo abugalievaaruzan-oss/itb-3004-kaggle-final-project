@@ -35,7 +35,26 @@ Describe the question, intended use, target, unit of observation, source terms, 
 
 ## Final result and limitations
 
-Report held-out performance and the evaluation setup. Link to the supporting chart or error analysis and explain at least one failure case or limitation. For B or A level, report the error comparison and sample sizes for at least two meaningful groups or ranges. Add a Kaggle result link if applicable.
+- Final model: HistGradientBoostingClassifier, `max_leaf_nodes=127`, chosen because it had the best mean CV macro-F1 in the complexity comparison (7: 0.9692 ± 0.0018, 31: 0.9710 ± 0.0018, 127: 0.9719 ± 0.0011).
+- Held-out test result: macro-F1 = **0.9733**, accuracy = 0.9768 (20,000 objects). The test score is in line with CV (0.9719), so there is no sign of overfitting to the validation folds.
+- Per class (test): GALAXY F1 0.981, STAR F1 0.991, QSO F1 0.948 (recall 0.934) — quasars are the hardest class.
+- Confusion matrix: `results/confusion_matrix.png`.
+
+Error comparison by redshift range (test set, `results/errors_by_redshift.csv`):
+
+| Redshift | n | Error rate | Main class |
+|---|---|---|---|
+| < 0.1 | 6046 | 1.5% | STAR |
+| 0.1–0.5 | 5312 | 2.1% | GALAXY |
+| 0.5–1 | 5421 | 3.1% | GALAXY |
+| 1–2 | 1953 | 4.7% | QSO |
+| > 2 | 1268 | 0.0% | QSO |
+
+Errors increase with redshift and peak in the 1–2 range, where distant galaxies and nearby quasars have overlapping redshifts and similar colours. Above redshift 2 only quasars occur, so the model makes no errors there.
+
+Failure case: the most common error is QSO predicted as GALAXY (248 of 463 test errors). Example: object 31944 is a quasar with redshift 0.07 — a value typical for galaxies — and galaxy-like magnitudes, so the model labels it GALAXY. Such low-redshift quasars are rare in training data and look like their host galaxies.
+
+Limitation: `redshift` is by far the most informative feature, but it is measured from spectra. In a real pipeline that pre-sorts objects *before* spectroscopy, it would not be available, so these scores are optimistic for that use case.
 
 ## Reproduction steps
 
