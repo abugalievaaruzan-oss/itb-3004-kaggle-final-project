@@ -19,7 +19,14 @@ State the important data issues, how you handled them, split strategy and sizes,
 
 ## Metric, baseline, and experiments
 
-Justify the metric and its direction. Describe the baseline and trained model and give comparable validation results. For B or A level, document both model families, the settings compared, scores by validation fold or window, how results varied, and how you chose the final approach.
+- Metric: macro-averaged F1 (higher is better). Classes are imbalanced (~59% galaxies), so accuracy would look high even for a model that ignores quasars and stars. Macro-F1 weights all three classes equally.
+- Validation: stratified 5-fold CV on the training set (80%); the same folds are used for every model. Scaling is fitted inside each training fold via a Pipeline.
+- Baseline: majority class (always GALAXY): macro-F1 = 0.2486 ± 0.0000.
+- Model families (mean ± std over 5 folds):
+  - Logistic Regression (linear): 0.9488 ± 0.0028
+  - Histogram Gradient Boosting (tree ensemble): 0.9710 ± 0.0020
+- Fold-to-fold variation is small (std ≤ 0.003), so the ranking of models is stable.
+- Per-fold scores: `results/cv_scores.csv`.
 
 ## Final result and limitations
 
