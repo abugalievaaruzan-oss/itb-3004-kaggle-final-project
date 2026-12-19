@@ -15,7 +15,12 @@ Describe the question, intended use, target, unit of observation, source terms, 
 
 ## Data preparation and split
 
-State the important data issues, how you handled them, split strategy and sizes, and how you guarded against leakage.
+- Missing values: none.
+- Outliers: 1 row had placeholder value -9999 in the `u`, `g`, `z` magnitudes (failed measurement) and was removed.
+- Dropped columns: `obj_ID`, `run_ID`, `rerun_ID`, `cam_col`, `field_ID`, `spec_obj_ID`, `plate`, `MJD`, `fiber_ID`. They describe how/when the object was observed, not what it is; keeping them could let the model learn survey artefacts (leakage risk).
+- Features used (8): `alpha`, `delta`, `u`, `g`, `r`, `i`, `z`, `redshift`.
+- Split: stratified random 80/20 train/test (79,999 / 20,000 rows), `random_state=42`. Objects are independent observations with no time order or groups, so a random stratified split is appropriate. Class proportions are preserved in both parts.
+- Leakage guards: the test set was set aside before any modelling and used once, for the final model only. Scaling is fitted inside each CV training fold via a Pipeline.
 
 ## Metric, baseline, and experiments
 
