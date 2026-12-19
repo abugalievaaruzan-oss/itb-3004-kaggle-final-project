@@ -73,7 +73,7 @@ Limitation: `redshift` is by far the most informative feature, but it is measure
 
 ## Defence materials
 
-Link your deck or demo outline within the repository.
+Defence outline: [DEFENCE.md](DEFENCE.md). Live demo: re-run `notebooks/02_models.ipynb` to reproduce the test macro-F1 of 0.9733.
 
 ## Related machine learning paper (A level)
 Paper: Chawla, N. V., Bowyer, K. W., Hall, L. O., & Kegelmeyer, W. P. (2002). SMOTE: Synthetic Minority Over-sampling Technique. Journal of Artificial Intelligence Research, 16, 321–357. https://doi.org/10.1613/jair.953
