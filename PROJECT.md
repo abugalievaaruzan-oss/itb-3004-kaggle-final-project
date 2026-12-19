@@ -66,7 +66,10 @@ Limitation: `redshift` is by far the most informative feature, but it is measure
 
 ## Sources and assistance
 
-Credit Kaggle notebooks, libraries, external code, and other assistance. Explain which parts you implemented or adapted.
+- Dataset: fedesoriano, "Stellar Classification Dataset - SDSS17", Kaggle; data from the Sloan Digital Sky Survey DR17.
+- Libraries: pandas, NumPy, scikit-learn, imbalanced-learn, matplotlib, seaborn, kagglehub.
+- Assistance: Claude (Anthropic) helped choose the topic, plan the steps and draft code cells and documentation text; I ran all code, checked the outputs and made the modelling decisions.
+- No Kaggle notebooks were copied.
 
 ## Defence materials
 
