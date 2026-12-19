@@ -76,5 +76,29 @@ Limitation: `redshift` is by far the most informative feature, but it is measure
 Link your deck or demo outline within the repository.
 
 ## Related machine learning paper (A level)
+Paper: Chawla, N. V., Bowyer, K. W., Hall, L. O., & Kegelmeyer, W. P. (2002). SMOTE: Synthetic Minority Over-sampling Technique. Journal of Artificial Intelligence Research, 16, 321–357. https://doi.org/10.1613/jair.953
 
-Give the citation and link, the research question, the main method, and a key result or limitation. Describe the idea you implemented or adapted and your hypothesis. Link to the code and show results with and without the idea, including the robustness check. Explain what your results say about the paper's findings in your setting. For B or D level, mark this section `N/A`.
+- Research question: how can a classifier be made to recognise a rare (minority) class better when training data are imbalanced?
+- Method: instead of duplicating minority examples, SMOTE creates synthetic ones by interpolating between a minority example and one of its k nearest minority-class neighbours. This makes the decision region for the minority class larger and more general.
+- Key finding: across several imbalanced datasets and classifiers, SMOTE (especially combined with under-sampling of the majority class) improved detection of the minority class compared with plain over- or under-sampling.
+- Limitation: synthetic points can fall into regions where classes overlap, so gains in minority recall may come with more false positives.
+
+Idea implemented: SMOTE inside an `imblearn` Pipeline (StandardScaler → SMOTE → HGB, `max_leaf_nodes=127`), so synthetic samples are generated only from the training part of each fold. Code: `notebooks/03_smote.ipynb`.
+
+Hypothesis: SMOTE will raise recall for quasars (the hardest minority class) but give little or no gain in overall macro-F1, because the imbalance here is moderate (~19% QSO) and gradient boosting already handles it well.
+
+Controlled comparison (same 5 stratified folds, same model and settings; only SMOTE on/off), `results/smote_comparison.csv`:
+
+| Condition | SMOTE | Macro-F1 (mean ± std) | QSO recall |
+|---|---|---|---|
+| All features | no | 0.9719 ± 0.0011 | 0.9293 |
+| All features | yes | 0.9702 ± 0.0013 | 0.9427 |
+| No redshift | no | 0.8436 ± 0.0027 | 0.8001 |
+| No redshift | yes | 0.8400 ± 0.0025 | 0.8279 |
+
+Robustness check: repeated the comparison without `redshift`. Justification: redshift comes from spectroscopy and would be unavailable when pre-sorting objects before follow-up; without it the classes overlap much more, which is the situation SMOTE is designed for.
+
+What the results say about the paper:
+- Agrees: SMOTE consistently improved minority-class detection (QSO recall +1.3 pp with all features, +2.8 pp without redshift). The gain was about twice as large in the harder, more overlapping setting.
+- Differs: overall macro-F1 did not improve (−0.0017 and −0.0036, about one fold-std, so roughly no change). Extra quasar predictions also produced more false positives among galaxies, matching the paper's noted limitation about class overlap.
+- Conclusion: in this dataset SMOTE is useful only if missing a quasar is more costly than a false alarm; for balanced overall performance the model without SMOTE remains the final choice.
